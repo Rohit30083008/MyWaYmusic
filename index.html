@@ -292,10 +292,85 @@ input[type=range]::-webkit-slider-thumb:active{transform:scale(1.3)}
 .eqmini i:nth-child(2){animation-delay:.2s}.eqmini i:nth-child(3){animation-delay:.4s}
 .song-item:not(.playing-anim) .eqmini{display:none}
 @media(prefers-reduced-motion:reduce){.particle,.eqmini i{animation:none}}
+
+/* ===== v11 additions ===== */
+.nav-item{padding:6px 10px}
+.row-menu{width:34px;height:34px;border-radius:50%;font-size:1.2rem;color:#aaa;flex:0 0 34px;display:flex;align-items:center;justify-content:center}
+.row-menu:active{background:rgba(255,255,255,.12)}
+.sheet-sub{text-align:center;font-size:.8rem;color:#aaa;margin:-8px 0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-menu{max-height:82vh;overflow-y:auto}
+#song-menu,#sm-overlay{z-index:320}
+#sm-overlay{z-index:319}
+.lyrics-box{display:none;flex:1;overflow-y:auto;padding:10px 30px;text-align:center;min-height:0;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+#full-player.lyr-on .disk-wrapper{display:none}
+#full-player.lyr-on .lyrics-box{display:block}
+.lyr-line{font-size:1.25rem;font-weight:700;line-height:1.5;padding:7px 0;color:rgba(255,255,255,.35);transition:.3s;cursor:pointer}
+.lyr-line.cur{color:#fff;transform:scale(1.06);text-shadow:0 0 18px var(--primary-accent)}
+.lyr-plain{font-size:1rem;line-height:1.8;color:#ddd;white-space:pre-wrap}
+.lyr-msg{color:#999;margin-top:40px}
+.meta-btns{display:flex;align-items:center}
+#lyr-btn{min-width:40px}
+#lyr-btn.active{color:var(--primary-accent)}
+#party-view{padding:0;z-index:260;background:#000;transition:transform .35s}
+#party-view canvas{width:100%;height:100%;display:block}
+.party-hint{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);left:0;right:0;text-align:center;font-size:.75rem;color:rgba(255,255,255,.5);pointer-events:none}
+.party-title{position:absolute;top:calc(var(--safe-area-top) + 14px);left:0;right:0;text-align:center;font-weight:700;text-shadow:0 2px 12px #000;pointer-events:none;padding:0 20px}
+.q-row{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;background:rgba(255,255,255,.04);margin-bottom:8px;position:relative;touch-action:pan-y}
+.q-row.now{background:linear-gradient(90deg,rgba(217,70,239,.18),rgba(255,255,255,.04))}
+.q-row.drag{z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.6);background:#2a2a44}
+.qh{width:30px;height:40px;display:flex;align-items:center;justify-content:center;color:#888;font-size:1.3rem;touch-action:none;cursor:grab;flex:0 0 30px}
+.qx{width:34px;height:34px;border-radius:50%;color:#f66;font-size:1rem}
+.pl-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;background:rgba(255,255,255,.04);margin-bottom:8px;cursor:pointer}
+.pl-ico{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--primary-accent),var(--secondary-accent));display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex:0 0 48px;overflow:hidden}
+.pl-ico img{width:100%;height:100%;object-fit:cover}
+.tile-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.tile{padding:16px;border-radius:14px;font-weight:700;background:linear-gradient(135deg,rgba(217,70,239,.35),rgba(139,92,246,.25));border:1px solid rgba(255,255,255,.08);text-align:left}
+.tile small{display:block;font-weight:400;font-size:.72rem;color:#ccc;margin-top:4px}
+.tile:active{transform:scale(.97)}
+.mic-btn{width:36px;height:36px;border-radius:50%;flex:0 0 36px;display:flex;align-items:center;justify-content:center;color:#ccc}
+.mic-btn.on{color:#f43f5e;animation:glowPulse 1s infinite}
+.chip .x{margin-left:6px;opacity:.6}
+.info-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.85rem;text-align:left}
+.info-row span:first-child{color:#999}
+.info-row span:last-child{text-align:right;word-break:break-word}
+.ab-on{color:var(--active-green)!important}
+.offline-bar{position:fixed;top:0;left:0;right:0;background:#f59e0b;color:#000;text-align:center;font-size:.72rem;font-weight:700;padding:3px;z-index:30000;display:none}
+body.offline .offline-bar{display:block}
+.save-pre{border-style:dashed}
+.btn-full{width:100%;padding:12px;border-radius:12px;background:rgba(255,255,255,.1);font-weight:600;margin-top:8px}
+.btn-full:active{transform:scale(.98)}
+/* light mode (app shell; full player stays immersive-dark) */
+[data-mode=light]{--bg-dark:#f4f1fb;--bg-gradient:linear-gradient(180deg,#faf7ff 0%,#e8defd 60%,#f1ebff 100%);--glass-bg:rgba(255,255,255,.92);--glass-border:rgba(0,0,0,.08);--text-main:#17121f;--text-muted:#5d5873}
+[data-mode=light] header{background:rgba(255,255,255,.75)}
+[data-mode=light] .brand-title,[data-mode=light] .splash-text{background:linear-gradient(to right,#1a1030,#6b5a8e);-webkit-background-clip:text;background-clip:text}
+[data-mode=light] .section-title,[data-mode=light] .card-title,[data-mode=light] .list-title,[data-mode=light] .detail-title{color:#17121f}
+[data-mode=light] .music-card,[data-mode=light] .song-item,[data-mode=light] .setting-group,[data-mode=light] .stat-box,[data-mode=light] .pl-item,[data-mode=light] .q-row{background:rgba(255,255,255,.7)}
+[data-mode=light] .song-item.now,[data-mode=light] .q-row.now{background:rgba(217,70,239,.14)}
+[data-mode=light] .drawer,[data-mode=light] .modal-box,[data-mode=light] .player-menu{background:#fff;color:#17121f}
+[data-mode=light] .bottom-nav{background:#fff;border-top-color:#ddd}
+[data-mode=light] .nav-item{color:#8a849c}
+[data-mode=light] .nav-item.active{color:var(--primary-accent)}
+[data-mode=light] #mini-player{background:rgba(255,255,255,.95);border-color:rgba(0,0,0,.08);color:#17121f}
+[data-mode=light] .search-box,[data-mode=light] .chip,[data-mode=light] .pill-btn,[data-mode=light] .eq-preset-btn,[data-mode=light] .custom-select{background:rgba(0,0,0,.07);color:#17121f;border-color:rgba(0,0,0,.08)}
+[data-mode=light] .chip.on,[data-mode=light] .pill-btn.primary,[data-mode=light] .eq-preset-btn.active{color:#fff}
+[data-mode=light] .search-input{color:#17121f}
+[data-mode=light] .search-container{background:var(--bg-dark)}
+[data-mode=light] .sub-view{background:var(--bg-dark);background-image:var(--bg-gradient)}
+[data-mode=light] .sub-header{background:rgba(255,255,255,.6)}
+[data-mode=light] .pm-item,[data-mode=light] .drawer-item{color:#17121f}
+[data-mode=light] .artist-card span,[data-mode=light] .row-menu{color:#444}
+[data-mode=light] .info-row{border-color:rgba(0,0,0,.08)}
+[data-mode=light] .back-btn,[data-mode=light] .btn-full{background:rgba(0,0,0,.08);color:#17121f}
+[data-mode=light] .modal-desc{color:#444}
+[data-mode=light] .list-dur{color:#666}
+/* fix: bottom sheets fully hidden when closed (taller menu was peeking out) */
+.player-menu{bottom:0!important;transform:translate(-50%,110%)!important;visibility:hidden;max-height:80vh;overscroll-behavior:contain;transition:transform .4s cubic-bezier(.19,1,.22,1),visibility 0s linear .4s!important}
+.player-menu.active{transform:translate(-50%,0)!important;visibility:visible;transition:transform .4s cubic-bezier(.19,1,.22,1),visibility 0s!important}
 </style>
 </head>
 <body>
 
+<div class="offline-bar">Offline mode — saved pages only</div>
 <div id="particles"></div>
 
 <!-- SPLASH SCREEN -->
@@ -320,7 +395,7 @@ input[type=range]::-webkit-slider-thumb:active{transform:scale(1.3)}
   <div class="modal-box" onclick="event.stopPropagation()">
     <div class="modal-logo"><svg class="icon" viewBox="0 0 24 24" style="fill:white"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
     <div class="modal-title">Web Music</div>
-    <div class="modal-version">v10.0.0-Ultimate</div>
+    <div class="modal-version">v11.0.0-Ultimate</div>
     <div class="modal-desc">Features: 10-Band EQ, Vaporwave &amp; Nightcore, 8D Audio, Haptic Bass, Chroma-BPM, Live Visualizer, Singer Playlists, History, Stats, Local Import &amp; 5.0x Boost.</div>
     <div class="modal-credit">Web Music<br><span style="font-size:.7rem;color:#555">&copy; 2026 All Rights Reserved</span></div>
     <button class="modal-btn touch-feedback" onclick="closeAbout()">Close</button>
@@ -404,6 +479,10 @@ input[type=range]::-webkit-slider-thumb:active{transform:scale(1.3)}
         <div class="color-options" id="color-options"></div>
       </div>
       <div class="setting-item">
+        <div><div class="setting-label">Appearance</div><div class="setting-desc">Dark / Light / Auto</div></div>
+        <select class="custom-select" id="set-mode" style="width:110px" onchange="setMode(this.value)"><option value="dark">Dark</option><option value="light">Light</option><option value="auto">Auto</option></select>
+      </div>
+      <div class="setting-item">
         <div><div class="setting-label">AMOLED Black</div><div class="setting-desc">Pure black background</div></div>
         <label class="switch"><input type="checkbox" id="set-amoled" onchange="toggleAmoled(this)"><span class="slider"></span></label>
       </div>
@@ -445,6 +524,43 @@ input[type=range]::-webkit-slider-thumb:active{transform:scale(1.3)}
     </div>
 
     <div class="setting-group">
+      <div class="setting-group-title">Playback Pro</div>
+      <div class="setting-item"><div><div class="setting-label">Crossfade</div><div class="setting-desc">Gaane aapas mein mix honge</div></div>
+        <div class="range-wrap"><input type="range" id="set-xfade" min="0" max="12" step="1" value="0" oninput="setXfade(this.value)"><span class="range-val" id="xfade-val">Off</span></div></div>
+      <div class="setting-item"><div><div class="setting-label">Gapless</div><div class="setting-desc">Gaane ke beech ka gap hatao</div></div>
+        <label class="switch"><input type="checkbox" id="set-gapless" onchange="cfgBool('gapless',this.checked)"><span class="slider"></span></label></div>
+      <div class="setting-item"><div><div class="setting-label">Preload next song</div><div class="setting-desc">Agla gaana pehle se load</div></div>
+        <label class="switch"><input type="checkbox" id="set-preload" checked onchange="cfgBool('preload',this.checked)"><span class="slider"></span></label></div>
+      <div class="setting-item"><div><div class="setting-label">Volume Normalize</div><div class="setting-desc">Sab gaane ek jaisi loudness</div></div>
+        <label class="switch"><input type="checkbox" id="set-norm" onchange="setNorm(this.checked)"><span class="slider"></span></label></div>
+      <div class="setting-item"><div><div class="setting-label">Resume position</div><div class="setting-desc">Gaana wahin se jahan chhoda tha</div></div>
+        <label class="switch"><input type="checkbox" id="set-resume" checked onchange="cfgBool('resumePos',this.checked)"><span class="slider"></span></label></div>
+      <div class="setting-item"><div><div class="setting-label">Sleep fade-out</div><div class="setting-desc">Timer ke last 30s mein volume kam</div></div>
+        <label class="switch"><input type="checkbox" id="set-sleepfade" checked onchange="cfgBool('sleepFade',this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-group-title">Sound Pro</div>
+      <div class="setting-item"><div><div class="setting-label">Bass Booster</div></div>
+        <div class="range-wrap"><input type="range" id="set-bass" min="0" max="12" step="1" value="0" oninput="setBass(this.value)"><span class="range-val" id="bass-val">0</span></div></div>
+      <div class="setting-item"><div><div class="setting-label">Virtualizer</div><div class="setting-desc">Wide surround feel</div></div>
+        <div class="range-wrap"><input type="range" id="set-virt" min="0" max="1" step="0.05" value="0" oninput="setVirt(this.value)"></div></div>
+      <div class="setting-item"><div><div class="setting-label">Reverb</div></div>
+        <div class="range-wrap"><input type="range" id="set-reverb" min="0" max="1" step="0.05" value="0" oninput="setReverb(this.value)"></div></div>
+      <div class="setting-item"><div><div class="setting-label">Mono</div></div>
+        <label class="switch"><input type="checkbox" id="set-mono" onchange="setMono(this.checked)"><span class="slider"></span></label></div>
+      <div class="setting-item"><div><div class="setting-label">Swap L/R channels</div></div>
+        <label class="switch"><input type="checkbox" id="set-swap" onchange="setSwap(this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-group-title">Alarm &amp; Data</div>
+      <div class="setting-item"><div><div class="setting-label">Music Alarm ⏰</div><div class="setting-desc" id="alarm-desc">Subah favorites se uthao (app khula rehna chahiye)</div></div>
+        <div style="display:flex;gap:8px;align-items:center"><input type="time" id="alarm-time" class="custom-select" onchange="setAlarm()"><label class="switch"><input type="checkbox" id="alarm-on" onchange="setAlarm()"><span class="slider"></span></label></div></div>
+      <button class="btn-full" onclick="exportData()">⬇ Backup (export data)</button>
+      <button class="btn-full" onclick="$('import-input').click()">⬆ Restore / import file</button>
+      <input type="file" id="import-input" accept="application/json,.json" style="display:none" onchange="importData(this.files[0]);this.value=''">
+      <button class="btn-full hidden" id="install-btn" onclick="installApp()">📲 Install App</button>
+    </div>
+    <div class="setting-group">
       <div class="setting-item touch-feedback" onclick="openAbout()" style="cursor:pointer">
         <div style="width:100%"><div class="setting-label">About App</div></div>
         <svg class="icon" viewBox="0 0 24 24" style="opacity:.5"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
@@ -470,6 +586,7 @@ input[type=range]::-webkit-slider-thumb:active{transform:scale(1.3)}
       <button class="eq-preset-btn" data-p="acoustic" onclick="setEQPreset('acoustic')">Acoustic</button>
     </div>
     <div class="eq-container" id="eq-sliders"></div>
+    <button class="btn-full" onclick="saveEqPreset()">💾 Save current as preset</button>
     <div class="setting-desc" style="text-align:center;margin-top:20px">Adjust frequencies from 32Hz (Bass) to 16kHz (Treble)</div>
   </div>
 </div>
@@ -547,10 +664,24 @@ input[type=range]::-webkit-slider-thumb:active{transform:scale(1.3)}
   <div class="pm-item" onclick="shareSong()">
     <svg class="icon" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg> Share
   </div>
+  <div class="pm-item" onclick="togglePlayerMenu();toggleLyrics()"><svg class="icon" viewBox="0 0 24 24"><path d="M3 18h12v-2H3v2zM3 6v2h18V6H3zm0 7h18v-2H3v2z"/></svg> Lyrics</div>
+  <div class="pm-item" onclick="abStep()"><svg class="icon" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg> <span id="ab-text">A-B Repeat (set A)</span></div>
+  <div class="pm-item" onclick="togglePlayerMenu();openParty()"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg> Party Lights</div>
+  <div class="pm-item" onclick="togglePlayerMenu();openPip()"><svg class="icon" viewBox="0 0 24 24"><path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg> Mini Player (PiP)</div>
+  <div class="pm-item" onclick="togglePlayerMenu();shareCard()"><svg class="icon" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg> Share Card (image)</div>
+  <div class="pm-item" onclick="togglePlayerMenu();addToPlaylistCur()"><svg class="icon" viewBox="0 0 24 24"><path d="M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z"/></svg> Add to Playlist</div>
+  <div class="pm-item" onclick="togglePlayerMenu();showInfo(currentSong)"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> Song Info</div>
   <div class="pm-item" onclick="togglePlayerMenu()">
     <svg class="icon" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg> Cancel
   </div>
 </div>
+
+<div class="player-menu-overlay" id="sm-overlay" onclick="closeSheet()"></div>
+<div class="player-menu" id="song-menu"></div>
+<div class="modal-overlay" id="info-modal" onclick="this.classList.remove('active')" style="z-index:10001">
+  <div class="modal-box" onclick="event.stopPropagation()" style="max-width:380px"><div class="modal-title" style="font-size:1.1rem">Song Info</div><div id="info-body" style="margin:14px 0"></div><button class="modal-btn touch-feedback" onclick="$('info-modal').classList.remove('active')">Close</button></div>
+</div>
+<div id="party-view" class="sub-view" onclick="closeOv('party')"><canvas id="party-canvas"></canvas><div class="party-title" id="party-title"></div><div class="party-hint">Tap anywhere to exit</div></div>
 
 <header>
   <div class="header-brand">
@@ -576,6 +707,7 @@ input[type=range]::-webkit-slider-thumb:active{transform:scale(1.3)}
     <div class="search-container"><div class="search-box">
       <svg class="icon" viewBox="0 0 24 24" style="opacity:.6;width:20px;height:20px"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
       <input type="search" id="search-input" class="search-input" placeholder="Search songs or singers..." autocomplete="off" spellcheck="false">
+      <button class="mic-btn hidden" id="mic-btn" onclick="voiceSearch()" aria-label="Voice search"><svg class="icon" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg></button>
     </div></div>
     <div id="search-artists-wrap" class="hidden"><div class="section-title">Singers</div><div class="artist-row" id="search-artists"></div></div>
     <div class="song-list" id="search-results"></div>
@@ -592,6 +724,18 @@ input[type=range]::-webkit-slider-thumb:active{transform:scale(1.3)}
     <div class="song-list" id="history-list"></div>
   </div>
 
+  <div id="library-page" class="page hidden">
+    <div class="tile-row">
+      <button class="tile touch-feedback" onclick="playMix()">✨ Aapke liye Mix<small id="mix-sub">History ke hisaab se</small></button>
+      <button class="tile touch-feedback" onclick="newPlaylist()">＋ New Playlist<small>Apni playlist banao</small></button>
+    </div>
+    <div class="section-title">My Playlists</div>
+    <div id="lib-pl"></div>
+    <div id="lib-mix-wrap" class="hidden"><div class="section-title">Aapke liye</div><div class="song-list" id="lib-mix"></div></div>
+    <div id="lib-art-wrap" class="hidden"><div class="section-title">Top Singers</div><div class="artist-row" id="lib-art"></div></div>
+    <div id="lib-top-wrap" class="hidden"><div class="section-title">Most Played</div><div class="song-list" id="lib-top"></div></div>
+  </div>
+
   <div id="detail-page" class="page hidden">
     <button class="back-btn touch-feedback" onclick="history.back()" aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
     <div class="detail-head">
@@ -606,6 +750,9 @@ input[type=range]::-webkit-slider-thumb:active{transform:scale(1.3)}
       <button class="pill-btn primary touch-feedback" onclick="detailPlay(false)">▶ Play all</button>
       <button class="pill-btn touch-feedback" onclick="detailPlay(true)">Shuffle</button>
       <button class="pill-btn touch-feedback hidden" id="detail-more" onclick="detailMore()">Load more</button>
+      <button class="pill-btn touch-feedback hidden" id="detail-ren" onclick="renamePlaylist()">Rename</button>
+      <button class="pill-btn touch-feedback hidden" id="detail-exp" onclick="exportPlaylist()">Export</button>
+      <button class="pill-btn touch-feedback hidden" id="detail-del" onclick="deletePlaylist()">Delete</button>
     </div>
     <div class="song-list" id="detail-list"></div>
   </div>
@@ -629,9 +776,11 @@ input[type=range]::-webkit-slider-thumb:active{transform:scale(1.3)}
       <button class="ctrl-btn touch-feedback" onclick="togglePlayerMenu()" aria-label="Options"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></button>
     </div>
     <div class="disk-wrapper"><img id="full-art" class="disk-art-lg" src="" alt=""></div>
+    <div class="lyrics-box" id="lyrics-box"></div>
     <div class="meta-container">
       <div class="meta-info"><div id="full-title" class="meta-title">Title</div><div id="full-artist" class="meta-artist">Artist</div></div>
-      <button class="ctrl-btn touch-feedback" id="like-btn" onclick="toggleFavorite()" aria-label="Favorite"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+      <button class="ctrl-btn touch-feedback" id="lyr-btn" onclick="toggleLyrics()" aria-label="Lyrics"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></button>
+        <button class="ctrl-btn touch-feedback" id="like-btn" onclick="toggleFavorite()" aria-label="Favorite"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
     </div>
     <canvas id="wave-canvas"></canvas>
     <div class="controls-wrapper">
@@ -652,6 +801,7 @@ input[type=range]::-webkit-slider-thumb:active{transform:scale(1.3)}
   <div class="nav-item active touch-feedback" id="nav-home" onclick="switchPage('home')"><svg class="icon" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></div>
   <div class="nav-item touch-feedback" id="nav-search" onclick="switchPage('search')"><svg class="icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span>Search</span></div>
   <div class="nav-item touch-feedback" id="nav-fav" onclick="switchPage('favorites')"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Favs</span></div>
+  <div class="nav-item touch-feedback" id="nav-library" onclick="switchPage('library')"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"/></svg><span>Library</span></div>
   <div class="nav-item touch-feedback" id="nav-history" onclick="switchPage('history')"><svg class="icon" viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg><span>History</span></div>
 </nav>
 
@@ -760,6 +910,9 @@ function normSong(raw) {
     artist: decodeHtml(artist) || 'Unknown artist',
     artistId: String(artistId || ''),
     album: decodeHtml(album),
+    albumId: String((raw.album && raw.album.id) || raw.albumId || ''),
+    year: raw.year || '',
+    lang: raw.language || '',
     cover: pickImg(raw.image, '500') || pickImg(raw.image, '150'),
     audio: alts[0],
     alts: alts,
@@ -911,6 +1064,7 @@ function songItem(s, i, key, meta) {
     <img class="list-img" src="${cover(s)}" loading="lazy" decoding="async" alt="" ${IMG_ERR}>
     <div class="list-info"><div class="list-title">${esc(s.title)}</div><div class="list-artist">${esc(s.artist)}</div>${meta ? `<span class="list-meta">${meta}</span>` : ''}</div>
     <div class="list-dur">${s.duration ? fmtTime(s.duration) : ''}</div>
+    <button class="row-menu" onclick="event.stopPropagation();songMenu('${key}',${i})" aria-label="More options">&#8942;</button>
   </div>`;
 }
 function renderGrid(l, id) {
@@ -1671,6 +1825,706 @@ window.onload = () => {
   restoreState();
   loadHome(false);
 };
+</script>
+<script>
+/* ===== Web Music v11 — part 1: library, menus, queue, search ===== */
+(function () {
+'use strict';
+OV.party = 'party-view';
+
+/* ---------- generic bottom sheet ---------- */
+let SHEET = [];
+window.openSheet = function (title, sub, items) {
+  SHEET = items;
+  $('song-menu').innerHTML = '<div class="pm-handle"></div><div class="pm-title">' + esc(title) + '</div>' + (sub ? '<div class="sheet-sub">' + esc(sub) + '</div>' : '') +
+    items.map((it, i) => '<div class="pm-item" onclick="sheetPick(' + i + ')"><span style="width:22px;text-align:center">' + (it.ico || '•') + '</span> ' + esc(it.label) + '</div>').join('');
+  $('song-menu').classList.add('active'); $('sm-overlay').classList.add('active');
+};
+window.closeSheet = function () { $('song-menu').classList.remove('active'); $('sm-overlay').classList.remove('active'); };
+window.sheetPick = function (i) { const it = SHEET[i]; closeSheet(); if (it && it.fn) setTimeout(it.fn, 60); };
+
+/* ---------- playlists ---------- */
+let PL = LS.get('wm.pl', []);
+const savePL = () => LS.set('wm.pl', PL);
+const slim = s => ({ id: s.id, title: s.title, artist: s.artist, artistId: s.artistId || '', album: s.album || '', albumId: s.albumId || '', cover: s.cover, audio: s.audio, alts: s.alts || [], duration: s.duration || 0, year: s.year || '', lang: s.lang || '' });
+window.newPlaylist = function (thenAdd) {
+  const n = (prompt('Playlist ka naam?') || '').trim();
+  if (!n) return null;
+  const p = { id: 'pl' + Date.now(), name: n.slice(0, 40), songs: [] };
+  PL.unshift(p);
+  if (thenAdd) { p.songs.push(slim(thenAdd)); showToast('Added to ' + p.name); }
+  savePL(); renderLibrary();
+  return p;
+};
+function addToPlaylist(s) {
+  if (!s || s.local || s._stub) { showToast('Yeh song add nahi ho sakta'); return; }
+  const items = [{ ico: '＋', label: 'New playlist', fn: () => newPlaylist(s) }].concat(PL.map(p => ({
+    ico: '♪', label: p.name + ' (' + p.songs.length + ')', fn: () => {
+      if (p.songs.some(x => x.id === s.id)) { showToast('Pehle se hai'); return; }
+      p.songs.push(slim(s)); savePL(); showToast('Added to ' + p.name); renderLibrary();
+    }
+  })));
+  openSheet('Add to playlist', s.title, items);
+}
+window.addToPlaylistCur = function () { addToPlaylist(currentSong); };
+let curPL = null;
+window.openMyPl = function (id) {
+  const p = PL.find(x => x.id === id); if (!p) return;
+  curPL = p; D.kind = 'mypl'; D.id = id; D.name = p.name; D.songs = p.songs;
+  openDetailShell('My Playlist', p.name, (p.songs[0] && p.songs[0].cover) || '', false);
+  $('detail-sub').textContent = p.songs.length + ' songs';
+  renderList(p.songs, 'detail-list', 'Empty — kisi gaane ke ⋮ menu se "Add to playlist" karo');
+  ['detail-ren', 'detail-exp', 'detail-del'].forEach(b => $(b).classList.remove('hidden'));
+};
+window.renamePlaylist = function () { if (!curPL) return; const n = (prompt('Naya naam', curPL.name) || '').trim(); if (!n) return; curPL.name = n.slice(0, 40); savePL(); $('detail-title').textContent = curPL.name; };
+window.deletePlaylist = function () { if (!curPL || !confirm('Delete "' + curPL.name + '"?')) return; PL = PL.filter(p => p !== curPL); curPL = null; savePL(); history.back(); setTimeout(renderLibrary, 100); };
+function fileDownload(name, obj) {
+  const b = new Blob([JSON.stringify(obj)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+window.exportPlaylist = function () { if (curPL) fileDownload(curPL.name.replace(/[^\w\- ]/g, '') + '.wmplaylist.json', { wm: 1, playlists: [curPL] }); };
+window.exportData = function () {
+  const o = { wm: 1, v: 11, cfg: CFG, favs: favorites, history: historyLog, playlists: PL, eqp: LS.get('wm.eqp', []), pos: LS.get('wm.pos', {}), sh: LS.get('wm.sh', []), alarm: LS.get('wm.alarm', null) };
+  fileDownload('web-music-backup.json', o); showToast('Backup saved');
+};
+window.importData = function (f) {
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const o = JSON.parse(r.result); if (!o || !o.wm) throw 0;
+      let n = 0;
+      (o.playlists || []).forEach(p => { if (p && p.name && Array.isArray(p.songs)) { PL.unshift({ id: 'pl' + Date.now() + n++, name: p.name, songs: p.songs.filter(s => s && s.id && s.audio) }); } });
+      savePL();
+      if (o.cfg) { Object.assign(CFG, o.cfg); saveCfg(); }
+      if (Array.isArray(o.favs) && o.favs.length) { const have = new Set(favorites.map(x => x.id)); o.favs.forEach(x => { if (x && x.id && !have.has(x.id)) favorites.push(x); }); LS.set('wm.favs', favorites); }
+      if (Array.isArray(o.history) && o.history.length && !historyLog.length) { historyLog = o.history; LS.set('wm.history', historyLog); }
+      if (o.eqp) LS.set('wm.eqp', o.eqp);
+      if (o.alarm) LS.set('wm.alarm', o.alarm);
+      showToast('Restored ✔ — reloading'); setTimeout(() => location.reload(), 900);
+    } catch (e) { showToast('Invalid backup file'); }
+  };
+  r.readAsText(f);
+};
+
+/* ---------- library page ---------- */
+const topArtistsFromHistory = () => {
+  const m = {};
+  historyLog.forEach(h => { const s = h.song || {}; const nm = (h.artist || '').split(',')[0].trim(); if (!nm) return; const k = s.artistId || nm; m[k] = m[k] || { id: s.artistId || '', name: nm, img: h.cover, t: 0 }; m[k].t += h.listenedSec || 0; });
+  return Object.values(m).sort((a, b) => b.t - a.t);
+};
+window.renderLibrary = function () {
+  const el = $('lib-pl');
+  el.innerHTML = PL.length ? PL.map(p => `<div class="pl-item" onclick="openMyPl('${p.id}')"><div class="pl-ico">${p.songs[0] ? `<img src="${esc(p.songs[0].cover || PH)}" alt="" ${IMG_ERR}>` : '♪'}</div><div class="list-info"><div class="list-title">${esc(p.name)}</div><div class="list-artist">${p.songs.length} songs</div></div></div>`).join('') : '<div class="loading">Abhi koi playlist nahi. ＋ New Playlist dabao.</div>';
+  const ta = topArtistsFromHistory().filter(a => a.id).slice(0, 12);
+  $('lib-art-wrap').classList.toggle('hidden', !ta.length);
+  if (ta.length) $('lib-art').innerHTML = artistCards(ta);
+  const map = {};
+  historyLog.forEach(h => { if (!h.song) return; map[h.id] = map[h.id] || { s: h.song, t: 0, c: 0 }; map[h.id].t += h.listenedSec || 0; map[h.id].c++; });
+  const top = Object.values(map).sort((a, b) => b.t - a.t).slice(0, 10);
+  $('lib-top-wrap').classList.toggle('hidden', !top.length);
+  if (top.length) { LISTS['lib-top'] = top.map(x => x.s); $('lib-top').innerHTML = top.map((x, i) => songItem(x.s, i, 'lib-top', 'Plays: ' + x.c + ' · ' + fmtDuration(x.t))).join(''); }
+};
+let mixCache = null;
+async function buildMix() {
+  if (mixCache && Date.now() - mixCache.t < 600000) return mixCache.l;
+  let names = topArtistsFromHistory().slice(0, 3).map(a => a.name);
+  if (!names.length) names = favorites.slice(0, 40).map(s => s.artist.split(',')[0].trim()).filter((v, i, a) => a.indexOf(v) === i).slice(0, 3);
+  let rows = [];
+  if (names.length) {
+    const r = await Promise.all(names.map(n => fetchSongs(n, 1).catch(() => [])));
+    r.forEach(a => rows = rows.concat(a));
+  } else { const h = await getHome(false); rows = h.trend; }
+  const seen = new Set(), out = [];
+  shuffled(rows).forEach(s => { if (!seen.has(s.id)) { seen.add(s.id); out.push(s); } });
+  mixCache = { t: Date.now(), l: out.slice(0, 40) };
+  return mixCache.l;
+}
+window.playMix = async function () {
+  showToast('Mix ban raha hai...');
+  try {
+    const l = await buildMix(); if (!l.length) { showToast('Mix empty'); return; }
+    LISTS['lib-mix'] = l; $('lib-mix-wrap').classList.remove('hidden'); $('lib-mix').innerHTML = l.map((s, i) => songItem(s, i, 'lib-mix')).join('');
+    isShuffle = false; syncShuffleUI(); playQueueFunc(l, 0);
+  } catch (e) { showToast('Source busy'); }
+};
+const _showPage = showPage;
+window.showPage = function (p) { _showPage(p); if (p === 'library') renderLibrary(); };
+
+/* ---------- song row menu ---------- */
+function ensureQueue(s) { if (!playQueue.length) { playQueueFunc([s], 0); return true; } return false; }
+window.queueNext = function (s) { if (ensureQueue(s)) return; const i = playQueue.findIndex(x => x.id === s.id); if (i === queueIndex) return; if (i > -1) { playQueue.splice(i, 1); if (i < queueIndex) queueIndex--; } playQueue.splice(queueIndex + 1, 0, s); showToast('Play next ✔'); };
+window.queueEnd = function (s) { if (ensureQueue(s)) return; if (!playQueue.some(x => x.id === s.id)) playQueue.push(s); showToast('Queue mein add ✔'); };
+window.showInfo = function (s) {
+  if (!s) return;
+  const q = (s.alts && s.alts.length) ? ['320', '160', '96', '48'].slice(4 - s.alts.length)[(s._a || 0)] : '';
+  const rows = [['Title', s.title], ['Artist', s.artist], ['Album', s.album || '—'], ['Year', s.year || '—'], ['Language', s.lang ? s.lang[0].toUpperCase() + s.lang.slice(1) : '—'], ['Duration', s.duration ? fmtTime(s.duration) : '—'], ['Quality', s.local ? 'Local file' : (q ? q + ' kbps' : 'Auto')]];
+  $('info-body').innerHTML = rows.map(r => `<div class="info-row"><span>${r[0]}</span><span>${esc(r[1])}</span></div>`).join('');
+  $('info-modal').classList.add('active');
+};
+window.songMenu = function (key, i) {
+  const s = (LISTS[key] || [])[i]; if (!s) return;
+  const isFav = favorites.some(f => f.id === s.id);
+  const items = [
+    { ico: '▶', label: 'Play', fn: () => playFrom(key, i) },
+    { ico: '⏭', label: 'Play next', fn: () => queueNext(s) },
+    { ico: '☰', label: 'Add to queue', fn: () => queueEnd(s) },
+    { ico: '＋', label: 'Add to playlist', fn: () => addToPlaylist(s) },
+    { ico: isFav ? '♥' : '♡', label: isFav ? 'Remove from favorites' : 'Add to favorites', fn: () => { if (s._stub) return; const k = favorites.findIndex(f => f.id === s.id); if (k > -1) favorites.splice(k, 1); else favorites.push(s); LS.set('wm.favs', favorites); updateLikeBtn(); if (currentPage === 'favorites') renderFavorites(); showToast(k > -1 ? 'Removed' : 'Added to Favorites'); } }
+  ];
+  if (s.artistId) items.push({ ico: '🎤', label: 'Go to singer', fn: () => openArtist(s.artistId, s.artist.split(',')[0].trim()) });
+  if (s.albumId || s.album) items.push({ ico: '💿', label: 'Go to album', fn: () => openAlbum(s) });
+  items.push({ ico: 'ⓘ', label: 'Song info', fn: () => showInfo(s) });
+  if (key === 'detail-list' && D.kind === 'mypl' && curPL) items.push({ ico: '✕', label: 'Remove from playlist', fn: () => { curPL.songs = curPL.songs.filter(x => x.id !== s.id); D.songs = curPL.songs; savePL(); renderList(curPL.songs, 'detail-list', 'Empty'); $('detail-sub').textContent = curPL.songs.length + ' songs'; } });
+  openSheet(s.title, s.artist, items);
+};
+
+/* ---------- album page ---------- */
+window.openAlbum = async function (s) {
+  D.kind = 'album'; D.id = s.albumId; D.name = s.album; D.songs = [];
+  ['detail-ren', 'detail-exp', 'detail-del'].forEach(b => $(b).classList.add('hidden'));
+  openDetailShell('Album', s.album || 'Album', s.cover, false);
+  try {
+    let songs = [];
+    if (s.albumId) { const d = await api('/albums', { id: s.albumId }).catch(() => null); songs = ((d && d.songs) || []).map(normSong).filter(Boolean); if (d) { $('detail-title').textContent = decodeHtml(d.name || s.album); const im = pickImg(d.image, '500'); if (im) $('detail-cover').src = im; } }
+    if (!songs.length) { const all = await fetchSongs(s.album + ' ' + s.artist.split(',')[0], 1); songs = all.filter(x => x.album === s.album); if (!songs.length) songs = all; }
+    D.songs = songs;
+    $('detail-sub').textContent = songs.length + ' songs' + (s.year ? ' · ' + s.year : '');
+    renderList(songs, 'detail-list', 'Album empty');
+  } catch (e) { $('detail-list').innerHTML = '<div class="loading">Source busy.</div>'; }
+};
+const _oda = openDetailShell;
+window.openDetailShell = function () { _oda.apply(null, arguments); ['detail-ren', 'detail-exp', 'detail-del'].forEach(b => $(b).classList.add('hidden')); };
+
+/* ---------- queue: drag reorder + remove ---------- */
+window.renderQueuePage = function () {
+  const el = $('queue-list');
+  if (!playQueue.length) { el.innerHTML = '<div class="loading">Queue is empty.</div>'; return; }
+  el.innerHTML = playQueue.map((s, i) => `<div class="q-row${i === queueIndex ? ' now' : ''}" data-i="${i}" onclick="jumpQueue(${i})"><div class="qh" data-i="${i}" onclick="event.stopPropagation()">≡</div><img class="list-img" src="${cover(s)}" loading="lazy" alt="" ${IMG_ERR}><div class="list-info"><div class="list-title">${esc(s.title)}</div><div class="list-artist">${esc(s.artist)}</div></div><button class="qx" onclick="event.stopPropagation();qRemove(${i})" aria-label="Remove">✕</button></div>`).join('');
+  setTimeout(() => { const n = el.querySelector('.now'); if (n) n.scrollIntoView({ block: 'center' }); }, 60);
+};
+window.qMoveTo = function (from, to) {
+  if (from === to || to < 0 || to >= playQueue.length) return;
+  const cur = playQueue[queueIndex];
+  const [it] = playQueue.splice(from, 1); playQueue.splice(to, 0, it);
+  queueIndex = playQueue.indexOf(cur); renderQueuePage();
+};
+window.qRemove = function (i) {
+  if (playQueue.length < 2) { showToast('Last song hai'); return; }
+  if (i === queueIndex) { playQueue.splice(i, 1); if (queueIndex >= playQueue.length) queueIndex = 0; loadSong(playQueue[queueIndex]); }
+  else { playQueue.splice(i, 1); if (i < queueIndex) queueIndex--; }
+  renderQueuePage();
+};
+(function dragInit() {
+  let row = null, y0 = 0, from = 0, h = 0;
+  const q = $('queue-list');
+  q.addEventListener('pointerdown', e => {
+    const hd = e.target.closest('.qh'); if (!hd) return;
+    row = hd.closest('.q-row'); from = +hd.dataset.i; y0 = e.clientY; h = row.offsetHeight + 8;
+    row.classList.add('drag'); hd.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  q.addEventListener('pointermove', e => { if (!row) return; row.style.transform = 'translateY(' + (e.clientY - y0) + 'px)'; });
+  const end = e => { if (!row) return; const dy = e.clientY - y0; const r = row; row = null; r.classList.remove('drag'); r.style.transform = ''; qMoveTo(from, from + Math.round(dy / h)); };
+  q.addEventListener('pointerup', end); q.addEventListener('pointercancel', end);
+})();
+
+/* ---------- favorites sort / filter ---------- */
+let favSort = 'added', favQ = '';
+const _rf = renderFavorites;
+window.renderFavorites = function () {
+  const a = $('fav-actions');
+  if (!favorites.length) { a.innerHTML = ''; renderList([], 'favorites-list', 'No favorites yet — tap the heart in the player.'); return; }
+  a.innerHTML = `<button class="pill-btn primary touch-feedback" onclick="playFav(false)">▶ Play all</button><button class="pill-btn touch-feedback" onclick="playFav(true)">Shuffle</button>
+  <select class="custom-select" onchange="favSortSet(this.value)"><option value="added"${favSort === 'added' ? ' selected' : ''}>Recently added</option><option value="title"${favSort === 'title' ? ' selected' : ''}>Title A-Z</option><option value="artist"${favSort === 'artist' ? ' selected' : ''}>Artist A-Z</option></select>
+  <input class="custom-select" style="user-select:text;-webkit-user-select:text;width:140px" placeholder="Filter..." value="${esc(favQ)}" oninput="favFilter(this.value)">`;
+  paintFav();
+};
+function paintFav() {
+  let l = favorites.slice();
+  if (favSort === 'added') l.reverse(); else l.sort((x, y) => (x[favSort] || '').localeCompare(y[favSort] || ''));
+  if (favQ) { const q = favQ.toLowerCase(); l = l.filter(s => (s.title + ' ' + s.artist).toLowerCase().includes(q)); }
+  renderList(l, 'favorites-list', 'Kuch nahi mila');
+}
+window.favSortSet = v => { favSort = v; paintFav(); };
+window.favFilter = v => { favQ = v; paintFav(); };
+window.playFav = function (shuf) { const l = LISTS['favorites-list'] || favorites; if (!l.length) return; isShuffle = shuf; syncShuffleUI(); playQueueFunc(l, shuf ? Math.floor(Math.random() * l.length) : 0); };
+
+/* ---------- search: history, trending, voice ---------- */
+let SH = LS.get('wm.sh', []);
+function addSH(q) { q = (q || '').trim(); if (q.length < 2) return; SH = [q].concat(SH.filter(x => x.toLowerCase() !== q.toLowerCase())).slice(0, 10); LS.set('wm.sh', SH); }
+window.clearSH = function () { SH = []; LS.set('wm.sh', SH); searchLanding(); };
+window.searchLanding = function () {
+  $('search-artists-wrap').classList.add('hidden');
+  const trend = ((homeCache[CFG.lang] || {}).d || { artists: [] }).artists.map(a => a.name);
+  const pop = trend.concat(POPULAR).filter((v, i, a) => a.indexOf(v) === i).slice(0, 14);
+  const ch = n => `<button class="chip" onclick="quickSearch(this.dataset.q)" data-q="${esc(n)}">${esc(n)}</button>`;
+  $('search-results').innerHTML =
+    (SH.length ? `<div class="section-title" style="margin-top:10px">Recent <button class="chip" style="margin-left:auto" onclick="clearSH()">Clear</button></div><div class="chips" style="flex-wrap:wrap">${SH.map(ch).join('')}</div>` : '') +
+    `<div class="section-title" style="margin-top:14px">Trending searches</div><div class="chips" style="flex-wrap:wrap">${pop.map(ch).join('')}</div><div class="loading">Search for songs or singers...</div>`;
+  LISTS['search-results'] = [];
+};
+const _pf = playFrom;
+window.playFrom = function (key, i) { if (key === 'search-results') addSH($('search-input').value); _pf(key, i); };
+$('search-input').addEventListener('keydown', e => { if (e.key === 'Enter') addSH(e.target.value); });
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) $('mic-btn').classList.remove('hidden');
+const VL = { hindi: 'hi-IN', english: 'en-IN', punjabi: 'pa-IN', tamil: 'ta-IN', telugu: 'te-IN', bhojpuri: 'hi-IN', marathi: 'mr-IN', urdu: 'ur-IN', bengali: 'bn-IN', kannada: 'kn-IN', malayalam: 'ml-IN', gujarati: 'gu-IN' };
+let rec = null;
+window.voiceSearch = function () {
+  if (!SR) { showToast('Voice search supported nahi'); return; }
+  const b = $('mic-btn');
+  if (rec) { try { rec.stop(); } catch (e) {} return; }
+  rec = new SR(); rec.lang = VL[CFG.lang] || 'en-IN'; rec.interimResults = false; rec.maxAlternatives = 1;
+  b.classList.add('on'); showToast('🎤 Boliye...');
+  rec.onresult = e => { const t = e.results[0][0].transcript; $('search-input').value = t; addSH(t); doSearch(t); };
+  rec.onerror = e => showToast(e.error === 'not-allowed' ? 'Mic permission do' : 'Voice error');
+  rec.onend = () => { b.classList.remove('on'); rec = null; };
+  try { rec.start(); } catch (e) { b.classList.remove('on'); rec = null; }
+};
+})();
+
+</script>
+<script>
+/* ===== Web Music v11 — part 2: playback & audio lab ===== */
+(function () {
+'use strict';
+const DEF = { xfade: 0, gapless: false, preload: true, norm: false, resumePos: true, sleepFade: true, bass: 0, virt: 0, reverb: 0, mono: false, swap: false, mode: 'dark' };
+Object.keys(DEF).forEach(k => { if (CFG[k] === undefined) CFG[k] = DEF[k]; });
+window.cfgBool = (k, v) => { CFG[k] = v; saveCfg(); };
+
+/* ---- volume fade helper ---- */
+let fadeT = 0, sleepFaded = false;
+window.fadeVol = function (to, secs, done) {
+  clearInterval(fadeT);
+  const from = audio.volume, steps = Math.max(1, Math.round(secs * 20)); let i = 0;
+  fadeT = setInterval(() => {
+    i++; audio.volume = Math.min(1, Math.max(0, from + (to - from) * i / steps));
+    if (i >= steps) { clearInterval(fadeT); fadeT = 0; if (done) done(); }
+  }, 50);
+};
+
+/* ---- crossfade (old track keeps playing on a ghost element and fades out) ---- */
+let ghost = null, ghostT = 0, xfadeIn = false, xTrig = false;
+function stopGhost() { clearInterval(ghostT); if (ghost) { try { ghost.pause(); ghost.removeAttribute('src'); ghost.load(); } catch (e) {} ghost = null; } }
+function hasNext(auto) { return playQueue.length > 1 && (!auto || queueIndex < playQueue.length - 1 || repeatMode === 1); }
+function startGhost() {
+  const x = CFG.xfade;
+  if (!x || !isPlaying || !currentSong || currentSong.local || audio.paused || !audio.src) return false;
+  stopGhost();
+  try { ghost = new Audio(); ghost.src = audio.currentSrc || audio.src; ghost.currentTime = audio.currentTime; ghost.volume = audio.volume; ghost.play().catch(() => {}); } catch (e) { ghost = null; return false; }
+  const g = ghost, v0 = g.volume, steps = x * 20; let i = 0;
+  ghostT = setInterval(() => { i++; g.volume = Math.max(0, v0 * (1 - i / steps)); if (i >= steps) stopGhost(); }, 50);
+  return true;
+}
+const _pn = playNext;
+window.playNext = function (auto) {
+  if (CFG.xfade > 0 && hasNext(auto) && !(auto && repeatMode === 2)) xfadeIn = startGhost();
+  _pn(auto);
+};
+
+/* ---- A-B repeat ---- */
+const ab = { a: null, b: null };
+function abPaint() {
+  const t = $('ab-text'), on = ab.a != null;
+  t.textContent = ab.a == null ? 'A-B Repeat (set A)' : ab.b == null ? 'A-B Repeat (set B)' : 'A-B ' + fmtTime(ab.a) + '–' + fmtTime(ab.b) + ' (tap to clear)';
+  t.parentElement.classList.toggle('ab-on', on);
+}
+window.abClear = function () { ab.a = ab.b = null; abPaint(); };
+window.abStep = function () {
+  if (!currentSong) return;
+  const t = audio.currentTime;
+  if (ab.a == null) { ab.a = t; showToast('Point A: ' + fmtTime(t)); }
+  else if (ab.b == null) { if (t <= ab.a + 1) { showToast('B ko A se aage rakho'); return; } ab.b = t; showToast('Loop A–B ON 🔁'); }
+  else { abClear(); showToast('A-B Repeat off'); }
+  abPaint(); togglePlayerMenu();
+};
+
+/* ---- preload next ---- */
+let pre = null, preId = null;
+function preloadNext() {
+  const n = playQueue[queueIndex + 1] || (repeatMode === 1 ? playQueue[0] : null);
+  if (!n || n.local || n.id === preId || !n.audio) return;
+  preId = n.id;
+  try { if (pre) { pre.removeAttribute('src'); pre.load(); } pre = new Audio(); pre.preload = 'auto'; pre.src = n.audio; pre.load(); } catch (e) {}
+}
+
+/* ---- resume position per song ---- */
+const POS = LS.get('wm.pos', {});
+function savePos() {
+  if (!CFG.resumePos || !currentSong || currentSong.local) return;
+  const d = audio.duration, t = audio.currentTime;
+  if (!isFinite(d) || d < 60) return;
+  if (t < 5 || d - t < 12) delete POS[currentSong.id]; else POS[currentSong.id] = Math.floor(t);
+  const ks = Object.keys(POS); if (ks.length > 300) delete POS[ks[0]];
+  LS.set('wm.pos', POS);
+}
+
+/* ---- loadSong wrapper ---- */
+const _ls = loadSong;
+window.loadSong = function (song) {
+  if (!song) return;
+  const fi = xfadeIn; xfadeIn = false; xTrig = false;
+  if (sleepFaded) { audio.volume = CFG.vol; sleepFaded = false; }
+  if (fi) { clearInterval(fadeT); audio.volume = 0; }
+  abClear();
+  const p = (CFG.resumePos && !song._stub && POS[song.id]) || 0;
+  _ls(song);
+  if (fi) fadeVol(CFG.vol, CFG.xfade);
+  if (p > 5) {
+    const f = () => { audio.removeEventListener('loadedmetadata', f); if (audio.duration > p + 12) { try { audio.currentTime = p; showToast('Resumed from ' + fmtTime(p)); } catch (e) {} } };
+    audio.addEventListener('loadedmetadata', f);
+  }
+  if (window.onSongChange) window.onSongChange(song);
+};
+
+/* ---- sleep timer fade-out ---- */
+let sleepAt = null;
+const _sst = setSleepTimer;
+window.setSleepTimer = function (mins) { const m = parseInt(mins); sleepAt = m > 0 ? Date.now() + m * 60000 : null; _sst(mins); };
+
+/* ---- timeupdate extras ---- */
+let lastSave = 0;
+audio.addEventListener('timeupdate', () => {
+  const d = audio.duration, t = audio.currentTime;
+  if (!isFinite(d) || d <= 0) return;
+  const rem = d - t;
+  if (ab.b != null && t >= ab.b) { audio.currentTime = ab.a; return; }
+  if (CFG.preload && rem < 25) preloadNext();
+  const th = CFG.xfade > 0 ? CFG.xfade : (CFG.gapless ? 0.45 : 0);
+  if (th > 0 && !xTrig && rem > 0 && rem <= th + 0.05 && d > th * 3 && CFG.autoplay && repeatMode !== 2 && !sleepEnd && ab.b == null && hasNext(true)) { xTrig = true; playNext(true); return; }
+  if (CFG.sleepFade && sleepAt) {
+    const left = sleepAt - Date.now();
+    if (left > 0 && left <= 30000) { sleepFaded = true; audio.volume = Math.max(0, CFG.vol * left / 30000); }
+  }
+  if (Date.now() - lastSave > 5000) { lastSave = Date.now(); savePos(); }
+  if (window.lyricsTick) window.lyricsTick(t);
+});
+audio.addEventListener('pause', () => {
+  savePos();
+  if (sleepAt && Date.now() >= sleepAt - 1000) { sleepAt = null; audio.volume = CFG.vol; sleepFaded = false; }
+});
+window.addEventListener('pagehide', savePos);
+
+/* ---- normalize / boost ---- */
+function applyDyn() {
+  if (!audioCtx || !compressorNode) return;
+  const t = audioCtx.currentTime, c = compressorNode;
+  if (CFG.norm) { c.threshold.setValueAtTime(-28, t); c.knee.setValueAtTime(24, t); c.ratio.setValueAtTime(6, t); c.attack.setValueAtTime(.005, t); c.release.setValueAtTime(.25, t); }
+  else { c.threshold.setValueAtTime(-1, t); c.knee.setValueAtTime(0, t); c.ratio.setValueAtTime(20, t); c.attack.setValueAtTime(.001, t); c.release.setValueAtTime(.1, t); }
+  gainNode.gain.setTargetAtTime(isBoosted ? 5 : (CFG.norm ? 1.6 : 1), t, .1);
+}
+window.setNorm = function (v) { CFG.norm = v; saveCfg(); if (v && !needFx()) { showToast('Effects unavailable'); return; } applyDyn(); };
+const _tb = toggleBoost;
+window.toggleBoost = function () { _tb(); setTimeout(applyDyn, 40); };
+
+/* ---- extra graph nodes ---- */
+let bassNode = null, virtGain = null, monoNode = null, swapSplit = null, swapMerge = null;
+function wireSwap() {
+  swapSplit.disconnect();
+  if (CFG.swap) { swapSplit.connect(swapMerge, 0, 1); swapSplit.connect(swapMerge, 1, 0); }
+  else { swapSplit.connect(swapMerge, 0, 0); swapSplit.connect(swapMerge, 1, 1); }
+}
+function buildExtras() {
+  const ac = audioCtx;
+  bassNode = ac.createBiquadFilter(); bassNode.type = 'lowshelf'; bassNode.frequency.value = 110; bassNode.gain.value = CFG.bass;
+  const last = eqNodes[eqNodes.length - 1], tgt = pannerNode || analyser;
+  last.disconnect(tgt); last.connect(bassNode); bassNode.connect(tgt);
+  compressorNode.disconnect(masterGain);
+  monoNode = ac.createGain(); monoNode.channelCountMode = 'explicit'; monoNode.channelInterpretation = 'speakers'; monoNode.channelCount = CFG.mono ? 1 : 2;
+  swapSplit = ac.createChannelSplitter(2); swapMerge = ac.createChannelMerger(2);
+  compressorNode.connect(monoNode); monoNode.connect(swapSplit); wireSwap(); swapMerge.connect(masterGain);
+  const sp = ac.createChannelSplitter(2), mg = ac.createChannelMerger(2), dl = ac.createDelay(.05), dr = ac.createDelay(.05);
+  dl.delayTime.value = .017; dr.delayTime.value = .023;
+  virtGain = ac.createGain(); virtGain.gain.value = CFG.virt * .6;
+  compressorNode.connect(sp); sp.connect(dr, 0); sp.connect(dl, 1); dr.connect(mg, 0, 1); dl.connect(mg, 0, 0); mg.connect(virtGain); virtGain.connect(masterGain);
+  applyDyn(); applyReverb();
+}
+const _ia = initAudioCtx;
+window.initAudioCtx = function () {
+  const had = !!audioCtx; _ia();
+  if (had || !audioCtx) return;
+  try { buildExtras(); } catch (e) { console.warn('extras', e); }
+};
+function applyReverb() { if (audioCtx && wetGain) wetGain.gain.setTargetAtTime(Math.max(CFG.reverb, CFG.atmos === 'vaporwave' ? .55 : 0), audioCtx.currentTime, .15); }
+const _aa = applyAtmosphere;
+window.applyAtmosphere = function (t, s) { _aa(t, s); applyReverb(); };
+window.setBass = function (v) { CFG.bass = +v; $('bass-val').textContent = v; saveCfg(); if (needFx() && bassNode) bassNode.gain.value = +v; };
+window.setVirt = function (v) { CFG.virt = +v; saveCfg(); if (needFx() && virtGain) virtGain.gain.value = +v * .6; };
+window.setReverb = function (v) { CFG.reverb = +v; saveCfg(); if (needFx()) applyReverb(); };
+window.setMono = function (v) { CFG.mono = v; saveCfg(); if (needFx() && monoNode) monoNode.channelCount = v ? 1 : 2; showToast(v ? 'Mono ON' : 'Stereo'); };
+window.setSwap = function (v) { CFG.swap = v; saveCfg(); if (needFx() && swapSplit) { wireSwap(); showToast(v ? 'L/R swapped' : 'L/R normal'); } };
+window.setXfade = function (v) { CFG.xfade = +v; $('xfade-val').textContent = +v ? v + 's' : 'Off'; saveCfg(); };
+
+/* ---- custom EQ presets ---- */
+const EQP = () => LS.get('wm.eqp', []);
+window.renderEqUser = function () {
+  const c = $('eq-presets'); c.querySelectorAll('.u').forEach(e => e.remove());
+  EQP().forEach((p, i) => {
+    const b = document.createElement('button'); b.className = 'eq-preset-btn u'; b.textContent = '★ ' + p.name;
+    let lt = 0;
+    const start = () => { lt = setTimeout(() => { lt = -1; if (confirm('Delete preset "' + p.name + '"?')) { const l = EQP(); l.splice(i, 1); LS.set('wm.eqp', l); renderEqUser(); } }, 700); };
+    const stop = () => { if (lt > 0) clearTimeout(lt); };
+    b.addEventListener('touchstart', start, { passive: true }); b.addEventListener('touchend', stop); b.addEventListener('mousedown', start); b.addEventListener('mouseup', stop); b.addEventListener('mouseleave', stop);
+    b.onclick = () => { if (lt === -1) { lt = 0; return; } needFx(); p.vals.forEach((v, k) => { CFG.eq[k] = v; if (eqNodes[k]) eqNodes[k].gain.value = v; }); CFG.eqPreset = ''; syncEQUI(); saveCfg(); showToast('Preset: ' + p.name); };
+    c.appendChild(b);
+  });
+};
+window.saveEqPreset = function () {
+  const n = (prompt('Preset ka naam? (delete: long-press)') || '').trim(); if (!n) return;
+  const l = EQP(); l.push({ name: n.slice(0, 18), vals: CFG.eq.slice() }); LS.set('wm.eqp', l); renderEqUser(); showToast('Preset saved ✔');
+};
+const _oe = openEQ;
+window.openEQ = function () { renderEqUser(); _oe(); };
+
+/* ---- alarm ---- */
+let AL = Object.assign({ t: '07:00', on: false, last: '' }, LS.get('wm.alarm', null) || {});
+function paintAlarm() { $('alarm-time').value = AL.t; $('alarm-on').checked = AL.on; $('alarm-desc').textContent = AL.on ? 'Set for ' + AL.t + ' — app khula ya background mein ho' : 'Subah favorites se uthao (app khula rehna chahiye)'; }
+window.setAlarm = function () { AL.t = $('alarm-time').value || '07:00'; AL.on = $('alarm-on').checked; AL.last = ''; LS.set('wm.alarm', AL); paintAlarm(); showToast(AL.on ? 'Alarm ' + AL.t + ' ⏰' : 'Alarm off'); };
+setInterval(async () => {
+  if (!AL.on) return;
+  const n = new Date(), hm = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0'), day = n.toDateString();
+  if (hm !== AL.t || AL.last === day) return;
+  AL.last = day; LS.set('wm.alarm', AL); showToast('⏰ Good morning!');
+  try {
+    const l = favorites.length ? shuffled(favorites).slice(0, 30) : (await getHome(false)).trend;
+    audio.volume = 0; isShuffle = false; syncShuffleUI(); playQueueFunc(l, 0); fadeVol(CFG.vol, 30);
+  } catch (e) { audio.volume = CFG.vol; }
+}, 15000);
+
+/* ---- init UI for new settings ---- */
+window.applyExtraUI = function () {
+  const set = (id, v) => { const e = $(id); if (e) e.checked = !!v; };
+  set('set-gapless', CFG.gapless); set('set-preload', CFG.preload); set('set-norm', CFG.norm); set('set-resume', CFG.resumePos); set('set-sleepfade', CFG.sleepFade); set('set-mono', CFG.mono); set('set-swap', CFG.swap);
+  $('set-xfade').value = CFG.xfade; $('xfade-val').textContent = CFG.xfade ? CFG.xfade + 's' : 'Off';
+  $('set-bass').value = CFG.bass; $('bass-val').textContent = CFG.bass; $('set-virt').value = CFG.virt; $('set-reverb').value = CFG.reverb;
+  $('set-mode').value = CFG.mode; paintAlarm(); abPaint();
+};
+})();
+
+</script>
+<script>
+/* ===== Web Music v11 — part 3: lyrics, party, share card, PiP, theme, gestures, PWA ===== */
+(function () {
+'use strict';
+const loadImg = u => new Promise(r => { if (!u || u.startsWith('data:')) { r(null); return; } const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = u; });
+function rr(x, X, Y, W, H, R) { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); }
+function fit(x, t, maxW, size, weight) { do { x.font = weight + ' ' + size + 'px -apple-system,Segoe UI,Roboto,sans-serif'; size -= 2; } while (x.measureText(t).width > maxW && size > 22); return t; }
+
+/* ---------- synced lyrics (lrclib.net) ---------- */
+const LY = {}; let lyLines = null, lyIdx = -1, lyOn = false, lySong = null;
+const lbox = () => $('lyrics-box');
+function parseLRC(t) {
+  const out = [];
+  t.split('\n').forEach(l => {
+    const m = l.match(/^\s*((?:\[\d+:\d+(?:\.\d+)?\])+)(.*)$/); if (!m) return;
+    const txt = m[2].trim();
+    m[1].replace(/\[(\d+):(\d+(?:\.\d+)?)\]/g, (_, a, b) => { out.push({ t: +a * 60 + +b, x: txt }); return ''; });
+  });
+  return out.sort((a, b) => a.t - b.t);
+}
+async function fetchLyrics(s) {
+  if (LY[s.id]) return LY[s.id];
+  const clean = s.title.replace(/\(.*?\)|\[.*?\]/g, '').trim(), art = s.artist.split(',')[0].trim();
+  let res = null;
+  try { const r = await fetch('https://lrclib.net/api/get?track_name=' + encodeURIComponent(clean) + '&artist_name=' + encodeURIComponent(art) + (s.duration ? '&duration=' + Math.round(s.duration) : '')); if (r.ok) res = await r.json(); } catch (e) {}
+  if (!res || (!res.syncedLyrics && !res.plainLyrics)) {
+    try { const r = await fetch('https://lrclib.net/api/search?q=' + encodeURIComponent(clean + ' ' + art)); if (r.ok) { const a = await r.json(); res = a.find(x => x.syncedLyrics) || a.find(x => x.plainLyrics) || null; } } catch (e) {}
+  }
+  const o = res ? { synced: res.syncedLyrics ? parseLRC(res.syncedLyrics) : null, plain: res.plainLyrics || '' } : { synced: null, plain: '' };
+  LY[s.id] = o; return o;
+}
+const lyMsg = m => { lyLines = null; lbox().innerHTML = '<div class="lyr-msg">' + esc(m) + '</div>'; };
+async function loadLyrics() {
+  const s = currentSong; lyIdx = -1;
+  if (!s || s.local || s._stub) { lyMsg('Lyrics yahan available nahi'); return; }
+  lySong = s.id; lyMsg('Lyrics dhoondh raha hoon…');
+  const o = await fetchLyrics(s); if (lySong !== s.id) return;
+  if (o.synced && o.synced.length) { lyLines = o.synced; lbox().innerHTML = '<div style="height:20vh"></div>' + lyLines.map((l, i) => '<div class="lyr-line" data-i="' + i + '">' + esc(l.x || '♪') + '</div>').join('') + '<div style="height:30vh"></div>'; }
+  else if (o.plain) { lyLines = null; lbox().innerHTML = '<div class="lyr-plain">' + esc(o.plain) + '</div>'; }
+  else lyMsg('Is gaane ke lyrics nahi mile 😕');
+}
+lbox().addEventListener('click', e => { const l = e.target.closest('.lyr-line'); if (l && lyLines) { audio.currentTime = lyLines[+l.dataset.i].t; } });
+window.toggleLyrics = function () {
+  if (!currentSong) return;
+  if (!ovStack.includes('player')) openFullPlayer();
+  lyOn = !lyOn; $('full-player').classList.toggle('lyr-on', lyOn); $('lyr-btn').classList.toggle('active', lyOn);
+  if (lyOn) loadLyrics();
+};
+window.lyricsTick = function (t) {
+  if (!lyOn || !lyLines) return;
+  let idx = -1; for (let i = 0; i < lyLines.length; i++) { if (lyLines[i].t <= t + 0.3) idx = i; else break; }
+  if (idx === lyIdx) return; lyIdx = idx;
+  const box = lbox(); box.querySelectorAll('.lyr-line.cur').forEach(e => e.classList.remove('cur'));
+  const el = box.querySelector('.lyr-line[data-i="' + idx + '"]');
+  if (el) { el.classList.add('cur'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+};
+
+/* ---------- song change hook ---------- */
+let pipImg = null;
+window.onSongChange = function (s) {
+  lyIdx = -1; lySong = null; lyLines = null;
+  if (lyOn) loadLyrics(); else lbox().innerHTML = '';
+  if (document.pictureInPictureElement) loadImg(s.cover).then(i => { pipImg = i; });
+};
+
+/* ---------- party lights ---------- */
+let pData = null, hue = 0, pk = 0, pRaf = 0;
+function sizeParty() { const c = $('party-canvas'); c.width = innerWidth; c.height = innerHeight; }
+window.addEventListener('resize', () => { if (ovStack.includes('party')) sizeParty(); });
+window.openParty = function () {
+  if (!currentSong) return;
+  needFx(); openOv('party'); sizeParty();
+  $('party-title').textContent = currentSong.title + ' — ' + currentSong.artist;
+  try { const f = document.documentElement.requestFullscreen; if (f) f.call(document.documentElement).catch(() => {}); } catch (e) {}
+  if (!pRaf) partyLoop();
+};
+function partyLoop() {
+  if (!ovStack.includes('party')) { pRaf = 0; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); return; }
+  pRaf = requestAnimationFrame(partyLoop);
+  const c = $('party-canvas'), x = c.getContext('2d'), w = c.width, h = c.height, t = performance.now();
+  if (analyser) { if (!pData || pData.length !== analyser.frequencyBinCount) pData = new Uint8Array(analyser.frequencyBinCount); analyser.getByteFrequencyData(pData); }
+  else { pData = pData && pData.length === 128 ? pData : new Uint8Array(128); for (let i = 0; i < 128; i++) pData[i] = isPlaying ? 110 + 90 * Math.sin(t / 220 + i / 6) : 0; }
+  let bass = 0; for (let i = 0; i < 6; i++) bass += pData[i]; bass /= 6;
+  let mid = 0; for (let i = 6; i < 40; i++) mid += pData[i]; mid /= 34;
+  hue = (hue + 0.5 + bass / 90) % 360;
+  x.fillStyle = 'rgba(0,0,0,.2)'; x.fillRect(0, 0, w, h);
+  const beat = bass > 150 && bass > pk * 1.08; pk = pk * 0.9 + bass * 0.1;
+  if (beat) { x.fillStyle = 'hsla(' + hue + ',100%,55%,.16)'; x.fillRect(0, 0, w, h); if (CFG.haptic && navigator.vibrate) navigator.vibrate(30); }
+  const cx = w / 2, cy = h / 2, base = Math.min(w, h);
+  for (let i = 0; i < 6; i++) {
+    const a = t * 0.0004 * (i + 1) + i, ox = cx + Math.cos(a) * w * 0.32, oy = cy + Math.sin(a * 1.3) * h * 0.3, r = base * (0.12 + mid / 900);
+    const g = x.createRadialGradient(ox, oy, 0, ox, oy, r); g.addColorStop(0, 'hsla(' + ((hue + i * 60) % 360) + ',100%,60%,.55)'); g.addColorStop(1, 'hsla(' + ((hue + i * 60) % 360) + ',100%,50%,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(ox, oy, r, 0, 6.2832); x.fill();
+  }
+  const R = base * 0.16 + bass / 3, N = 72;
+  x.lineWidth = Math.max(3, base / 160); x.lineCap = 'round';
+  for (let i = 0; i < N; i++) {
+    const v = pData[Math.floor(i / N * 64)] / 255, a = i / N * 6.2832 + t * 0.0003, L = v * base * 0.26;
+    x.strokeStyle = 'hsl(' + ((hue + i * 5) % 360) + ',100%,62%)'; x.beginPath();
+    x.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); x.lineTo(cx + Math.cos(a) * (R + L + 4), cy + Math.sin(a) * (R + L + 4)); x.stroke();
+  }
+  x.fillStyle = 'hsla(' + hue + ',100%,70%,.9)'; x.beginPath(); x.arc(cx, cy, R * 0.55 + bass / 8, 0, 6.2832); x.fill();
+}
+
+/* ---------- share card (image) ---------- */
+window.shareCard = async function () {
+  const s = currentSong; if (!s) return;
+  showToast('Card ban raha hai…');
+  const img = await loadImg(s.cover);
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 1080, 1350); g.addColorStop(0, accent.p); g.addColorStop(1, accent.s);
+  x.fillStyle = '#0b0b14'; x.fillRect(0, 0, 1080, 1350);
+  if (img) { x.globalAlpha = .6; try { x.filter = 'blur(50px)'; } catch (e) {} x.drawImage(img, -120, -120, 1320, 1590); x.filter = 'none'; x.globalAlpha = 1; } else { x.fillStyle = g; x.fillRect(0, 0, 1080, 1350); }
+  x.fillStyle = 'rgba(0,0,0,.38)'; x.fillRect(0, 0, 1080, 1350);
+  x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 60; x.shadowOffsetY = 30; rr(x, 150, 140, 780, 780, 48); x.fillStyle = '#222'; x.fill(); x.restore();
+  x.save(); rr(x, 150, 140, 780, 780, 48); x.clip();
+  if (img) x.drawImage(img, 150, 140, 780, 780); else { x.fillStyle = g; x.fillRect(150, 140, 780, 780); x.fillStyle = '#fff'; x.font = '300px Arial'; x.textAlign = 'center'; x.fillText('♪', 540, 640); }
+  x.restore();
+  x.textAlign = 'center'; x.fillStyle = '#fff';
+  fit(x, s.title, 900, 64, 800); x.fillText(s.title, 540, 1030);
+  x.fillStyle = 'rgba(255,255,255,.75)'; fit(x, s.artist, 900, 40, 500); x.fillText(s.artist, 540, 1090);
+  x.fillStyle = 'rgba(255,255,255,.14)'; rr(x, 140, 1150, 800, 8, 4); x.fill();
+  x.fillStyle = '#fff'; x.font = '700 30px -apple-system,Segoe UI,Roboto,sans-serif'; x.fillText('♪  WEB MUSIC', 540, 1250);
+  x.fillStyle = 'rgba(255,255,255,.5)'; x.font = '400 24px -apple-system,Segoe UI,Roboto,sans-serif'; x.fillText('Premium Music Experience', 540, 1290);
+  c.toBlob(async b => {
+    if (!b) { showToast('Card nahi ban paya'); return; }
+    const f = new File([b], 'web-music-card.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: s.title, text: s.title + ' — ' + s.artist }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'web-music-card.png'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    showToast('Card save ho gaya 🖼️');
+  }, 'image/png');
+};
+
+/* ---------- mini player (Picture-in-Picture) ---------- */
+let pipV = null, pipC = null, pipT = 0;
+function drawPip() {
+  const x = pipC.getContext('2d'), s = currentSong; if (!s) return;
+  const g = x.createLinearGradient(0, 0, 480, 480); g.addColorStop(0, '#16102e'); g.addColorStop(1, '#2a1650'); x.fillStyle = g; x.fillRect(0, 0, 480, 480);
+  x.save(); rr(x, 40, 30, 260, 260, 24); x.clip(); if (pipImg) x.drawImage(pipImg, 40, 30, 260, 260); else { x.fillStyle = accent.p; x.fillRect(40, 30, 260, 260); } x.restore();
+  x.fillStyle = '#fff'; x.textAlign = 'left'; fit(x, s.title, 400, 34, 700); x.fillText(s.title, 40, 340);
+  x.fillStyle = 'rgba(255,255,255,.7)'; fit(x, s.artist, 400, 24, 400); x.fillText(s.artist, 40, 376);
+  const d = audio.duration || 0, p = d ? audio.currentTime / d : 0;
+  x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(40, 420, 400, 8); x.fillStyle = accent.p; x.fillRect(40, 420, 400 * p, 8);
+  x.fillStyle = '#fff'; x.font = '700 40px Arial'; x.fillText(isPlaying ? '❚❚' : '▶', 340, 120);
+}
+window.openPip = async function () {
+  if (!document.pictureInPictureEnabled || !HTMLCanvasElement.prototype.captureStream) { showToast('PiP is browser mein supported nahi'); return; }
+  if (document.pictureInPictureElement) { try { await document.exitPictureInPicture(); } catch (e) {} return; }
+  if (!currentSong) return;
+  if (!pipC) { pipC = document.createElement('canvas'); pipC.width = 480; pipC.height = 480; }
+  pipImg = await loadImg(currentSong.cover); drawPip();
+  if (!pipV) { pipV = document.createElement('video'); pipV.muted = true; pipV.playsInline = true; pipV.style.cssText = 'position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0'; document.body.appendChild(pipV); pipV.srcObject = pipC.captureStream(10); }
+  try {
+    await pipV.play(); await pipV.requestPictureInPicture();
+    clearInterval(pipT); pipT = setInterval(drawPip, 500);
+    pipV.addEventListener('leavepictureinpicture', () => clearInterval(pipT), { once: true });
+  } catch (e) { showToast('PiP open nahi hua'); }
+};
+
+/* ---------- dark / light / auto ---------- */
+const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : { matches: false };
+const isLight = () => CFG.mode === 'light' || (CFG.mode === 'auto' && mq.matches);
+function applyMode() {
+  const r = document.documentElement, light = isLight();
+  r.dataset.mode = light ? 'light' : 'dark';
+  if (light) { r.style.removeProperty('--bg-dark'); r.style.removeProperty('--bg-gradient'); document.body.style.backgroundImage = ''; }
+  else if (CFG.amoled) toggleAmoled({ checked: true });
+  else if (currentSong) updateAdaptiveBg(currentSong.cover);
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = light ? '#f4f1fb' : '#050505';
+}
+window.setMode = function (v) { CFG.mode = v; saveCfg(); applyMode(); };
+if (mq.addEventListener) mq.addEventListener('change', () => { if (CFG.mode === 'auto') applyMode(); });
+const _uab = updateAdaptiveBg;
+window.updateAdaptiveBg = function (u) { if (document.documentElement.dataset.mode === 'light') { document.body.style.backgroundImage = ''; return; } _uab(u); };
+const _ta = toggleAmoled;
+window.toggleAmoled = function (el) { _ta(el); if (isLight()) applyMode(); };
+
+/* ---------- double-tap seek ---------- */
+(function () {
+  const el = document.querySelector('#full-player .player-content'); let lt = 0, lx = 0;
+  el.addEventListener('pointerup', e => {
+    if (!e.target.closest('.disk-wrapper')) return;
+    const now = Date.now(), r = el.getBoundingClientRect();
+    if (now - lt < 320 && Math.abs(e.clientX - lx) < 70) {
+      const rel = (e.clientX - r.left) / r.width; lt = 0;
+      if (rel < 0.4) { audio.currentTime = Math.max(0, audio.currentTime - 10); showToast('⏪ 10s'); }
+      else if (rel > 0.6) { audio.currentTime = Math.min(audio.duration || 1e9, audio.currentTime + 10); showToast('10s ⏩'); }
+      else togglePlay();
+    } else { lt = now; lx = e.clientX; }
+  });
+})();
+
+/* ---------- richer lock-screen / notification ---------- */
+window.setMediaSession = function (s) {
+  if (!('mediaSession' in navigator) || !window.MediaMetadata) return;
+  try {
+    const art = s.cover && !s.cover.startsWith('data:') ? [96, 128, 192, 256, 384, 512].map(n => ({ src: s.cover, sizes: n + 'x' + n, type: 'image/jpeg' })) : [];
+    navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: s.artist, album: s.album || 'Web Music', artwork: art });
+    navigator.mediaSession.setActionHandler('stop', () => { pauseAudio(); audio.currentTime = 0; });
+  } catch (e) {}
+};
+if (currentSong) setMediaSession(currentSong);
+
+/* ---------- install / offline ---------- */
+let dip = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); dip = e; });
+window.installApp = async function () {
+  if (dip) { dip.prompt(); try { await dip.userChoice; } catch (e) {} dip = null; $('install-btn').classList.add('hidden'); }
+  else showToast('Browser menu → "Add to Home screen"');
+};
+window.addEventListener('appinstalled', () => $('install-btn').classList.add('hidden'));
+if (!(window.matchMedia && matchMedia('(display-mode: standalone)').matches)) $('install-btn').classList.remove('hidden');
+const net = () => document.body.classList.toggle('offline', !navigator.onLine);
+window.addEventListener('online', () => { net(); showToast('Back online ✔'); });
+window.addEventListener('offline', () => { net(); showToast('Offline — saved pages hi chalenge'); });
+net();
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ---------- boot ---------- */
+window.addEventListener('load', () => setTimeout(() => { applyExtraUI(); applyMode(); }, 0));
+})();
+
 </script>
 </body>
 </html>
